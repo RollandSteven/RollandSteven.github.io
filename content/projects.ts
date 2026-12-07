@@ -4,11 +4,12 @@ export type Project = {
   summary: string; problem: string; approach: string; stack: string[]; repo?: string; demo?: string;
 };
 export const projects: Project[] = [
-  { slug: "payment-ledger-api", title: "Payment ledger API", status: "Planned", featured: true,
+  { slug: "payment-ledger-api", title: "Payment ledger API", status: "In progress", featured: true,
     summary: "Double-entry ledger and payment API built for correctness under retries and failures.",
     problem: "Payment systems must never lose, duplicate or misstate money, even when clients retry and services fail.",
-    approach: "Double-entry postings, idempotency keys on every write, webhook delivery with retries, and a reconciliation job that flags mismatches. Load tests will back the claims.",
-    stack: ["Java", "Spring Boot", "PostgreSQL", "Docker"] },
+    approach: "Double-entry postings, mandatory idempotency keys backed by a unique constraint, row locking in id order, and a reconciliation endpoint. Next: webhook delivery with retries, a concurrency test and k6 load results.",
+    stack: ["Java", "Spring Boot", "PostgreSQL", "Docker"],
+    repo: "https://github.com/RollandSteven/payment-ledger-api" },
   { slug: "treasury-position-system", title: "Treasury position system", status: "Planned", featured: true,
     summary: "Simulated FX and money-market position, mark-to-market and limit monitoring.",
     problem: "Dealers need current positions, P&L and limit usage across trades.",
