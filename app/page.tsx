@@ -24,6 +24,10 @@ export default function Home() {
           Software for money that has to add up.
         </h1>
         <p className="mt-6 max-w-xl text-lg text-muted leading-relaxed">{profile.intro}</p>
+        <p className="mt-8 flex flex-wrap gap-3 text-sm">
+          <Link href="/projects/payment-ledger-api/" className="bg-ink text-paper px-4 py-2 hover:bg-teal">Try the ledger demo</Link>
+          <a href={profile.github} className="border border-ink px-4 py-2 hover:border-teal hover:text-teal">GitHub</a>
+        </p>
       </section>
 
       <section id="work" className="py-8">

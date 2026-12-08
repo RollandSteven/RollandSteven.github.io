@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { projects } from "@/content/projects";
+import LedgerDemo from "@/components/LedgerDemo";
 
 export function generateStaticParams() { return projects.map((p) => ({ slug: p.slug })); }
 
@@ -14,10 +15,10 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
   const p = projects.find((x) => x.slug === params.slug);
   if (!p) notFound();
   return (
-    <main className="mx-auto max-w-3xl px-5 py-10">
+    <main className="mx-auto max-w-3xl px-5 py-10 pb-24">
       <Link href="/" className="text-sm text-muted hover:text-ink">Back to portfolio</Link>
       <h1 className="font-serif text-4xl mt-6">{p.title}</h1>
-      <p className="mt-3 text-muted">{p.summary}</p>
+      <p className="mt-3 text-muted max-w-prose">{p.summary}</p>
       <dl className="mt-8 border-t border-ink">
         <Row label="Status">{p.status}</Row>
         <Row label="Problem">{p.problem}</Row>
@@ -25,10 +26,16 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
         <Row label="Stack">{p.stack.join(", ")}</Row>
         {(p.repo || p.demo) && (
           <Row label="Links">
-            {p.repo && <a className="underline mr-4" href={p.repo}>Source</a>}
-            {p.demo && <a className="underline" href={p.demo}>Live demo</a>}
+            {p.repo && <a className="underline underline-offset-4 hover:text-teal mr-4" href={p.repo}>Source on GitHub</a>}
+            {p.demo && <a className="underline underline-offset-4 hover:text-teal" href={p.demo}>Live demo</a>}
           </Row>)}
       </dl>
+      {p.highlights && (
+        <section className="mt-12">
+          <h2 className="font-serif text-2xl border-b border-ink pb-2">What it guarantees</h2>
+          <ul className="mt-4 space-y-3 list-disc pl-5 max-w-prose leading-relaxed">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+        </section>)}
+      {p.interactive === "ledger" && <LedgerDemo />}
     </main>
   );
 }
