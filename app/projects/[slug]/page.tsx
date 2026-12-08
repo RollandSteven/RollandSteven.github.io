@@ -35,6 +35,13 @@ export default function ProjectPage({ params }: { params: { slug: string } }) {
           <h2 className="font-serif text-2xl border-b border-ink pb-2">What it guarantees</h2>
           <ul className="mt-4 space-y-3 list-disc pl-5 max-w-prose leading-relaxed">{p.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
         </section>)}
+      {p.results && (
+        <section className="mt-12">
+          <h2 className="font-serif text-2xl border-b border-ink pb-2">{p.results.title}</h2>
+          <ul className="mt-4 space-y-3 list-disc pl-5 max-w-prose leading-relaxed">{p.results.items.map((r) => <li key={r}>{r}</li>)}</ul>
+          <p className="mt-4 text-sm text-muted max-w-prose">{p.results.caveat}</p>
+          {p.results.link && <a className="mt-2 inline-block text-sm underline underline-offset-4 hover:text-teal" href={p.results.link}>Full results table and method</a>}
+        </section>)}
       {p.interactive === "ledger" && <LedgerDemo />}
     </main>
   );
