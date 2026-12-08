@@ -5,6 +5,7 @@ export const profile = {
   intro: "I build backend and full-stack software for banking and treasury. I have worked on treasury market-data integration and internal reporting systems, and I am now building public projects in payments and financial systems.",
   email: "rollands2001@gmail.com",
   github: "https://github.com/RollandSteven",
+  linkedin: "https://www.linkedin.com/in/rolland-steven-supardi-051147229/", 
   location: "Tangerang, Indonesia. Open to remote roles.",
 };
 export const experience = [
